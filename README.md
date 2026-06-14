@@ -182,33 +182,6 @@ npm run test
 
 ---
 
-## 📝 Contribuir
-
-1. Faça suas mudanças
-2. Teste manualmente (veja [`docs/TESTES.md`](docs/TESTES.md))
-3. Commit com mensagem clara
-4. Envie para review
-
----
-
-## 📞 Suporte
-
-| Tipo de Dúvida | Onde Procurar |
-|---|---|
-| Como instalar? | [`docs/SETUP.md`](docs/SETUP.md) |
-| Qual é o primeiro passo? | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) |
-| Como testar? | [`docs/TESTES.md`](docs/TESTES.md) |
-| Quais são os endpoints? | [`docs/api/ENDPOINTS.md`](docs/api/ENDPOINTS.md) |
-| Exemplos de requisições? | [`docs/api/exemplos.json`](docs/api/exemplos.json) |
-
----
-
-## 📄 Licença
-
-Proprietary — WebShelf
-
----
-
 **Última atualização**: 07/04/2026
 **Versão**: 3.0
 **Status**: Em desenvolvimento ✅
