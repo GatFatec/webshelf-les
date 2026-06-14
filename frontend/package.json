@@ -1,0 +1,38 @@
+{
+  "name": "frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "preview": "vite preview",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:run:login": "cypress run --spec 'cypress/e2e/01-login.cy.js'",
+    "cy:run:cart": "cypress run --spec 'cypress/e2e/02-add-to-cart.cy.js'",
+    "cy:run:checkout": "cypress run --spec 'cypress/e2e/03-checkout.cy.js'",
+    "cy:run:flow": "cypress run --spec 'cypress/e2e/05-full-order-flow.cy.js'",
+    "cy:run:admin": "cypress run --spec 'cypress/e2e/06-admin-flow.cy.js'"
+  },
+  "dependencies": {
+    "@google/generative-ai": "^0.24.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-hot-toast": "^2.4.1",
+    "react-router-dom": "^6.22.0",
+    "recharts": "^3.8.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.43",
+    "@types/react-dom": "^18.2.15",
+    "@vitejs/plugin-react": "^4.2.1",
+    "cypress": "^15.16.0",
+    "eslint": "^8.55.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "vite": "^7.3.2"
+  }
+}

@@ -1,0 +1,35 @@
+# ── Dependências ──────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+
+# ── Build ──────────────────────────────────────────────────────
+frontend/dist/
+backend/target/
+
+# ── Credenciais e segredos ─────────────────────────────────────
+backend/src/main/resources/application.properties
+.env
+.env.local
+.env.*.local
+
+# ── Logs ───────────────────────────────────────────────────────
+*.log
+logs/
+backend/logs/
+
+# ── IDE / OS ───────────────────────────────────────────────────
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ── Claude Code ────────────────────────────────────────────────
+.claude/
+
+# ── Cypress cache ──────────────────────────────────────────────
+frontend/cypress/videos/
+frontend/cypress/screenshots/
+
+# ── Maven wrapper (opcional manter, mas não obrigatório) ───────
+# backend/.mvn/

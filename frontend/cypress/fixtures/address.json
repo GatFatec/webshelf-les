@@ -1,0 +1,10 @@
+{
+  "label": "Entrega",
+  "street": "Avenida Paulista",
+  "number": "1000",
+  "neighborhood": "Bela Vista",
+  "city": "Sao Paulo",
+  "state": "SP",
+  "zipCode": "01310100",
+  "complement": "Endereco de Teste"
+}

@@ -1,0 +1,319 @@
+{
+  "informacoes": "Exemplos de requisições para testar os fluxos de Endereço e Cartão corrigidos",
+  "base_url": "http://localhost:8080/api/clientes",
+  
+  "___TESTES_ENDEREÇO": {
+    "POST_novo_endereco": {
+      "metodo": "POST",
+      "url": "{base_url}/1/enderecos",
+      "headers": { "Content-Type": "application/json" },
+      "body_exemplo_valido": {
+        "label": "Casa",
+        "street": "Rua das Flores",
+        "number": "123",
+        "complement": "Apto 45",
+        "neighborhood": "Jardins",
+        "zipCode": "01234567",
+        "city": "São Paulo",
+        "state": "SP"
+      },
+      "body_exemplo_invalido": {
+        "label": "Incompleto",
+        "street": "",
+        "number": "456",
+        "neighborhood": "Centro",
+        "zipCode": "123",
+        "city": "",
+        "state": "RJ"
+      },
+      "response_sucesso_201": {
+        "id": 5,
+        "label": "Casa",
+        "street": "Rua das Flores",
+        "number": "123",
+        "complement": "Apto 45",
+        "neighborhood": "Jardins",
+        "zipCode": "01234567",
+        "city": "São Paulo",
+        "state": "SP"
+      },
+      "response_erro_400": {
+        "erro": "street: Rua é obrigatória; city: Cidade é obrigatória; zipCode: CEP deve ter 8 dígitos"
+      }
+    },
+
+    "GET_listar_enderecos": {
+      "metodo": "GET",
+      "url": "{base_url}/1/enderecos",
+      "response_sucesso_200": [
+        {
+          "id": 1,
+          "label": "Casa",
+          "street": "Avenida Paulista",
+          "number": "1000",
+          "complement": "Apto 20",
+          "neighborhood": "Centro",
+          "zipCode": "01311100",
+          "city": "São Paulo",
+          "state": "SP"
+        }
+      ]
+    },
+
+    "PUT_atualizar_endereco": {
+      "metodo": "PUT",
+      "url": "{base_url}/1/enderecos/1",
+      "body": {
+        "label": "Casa (atualizado)",
+        "street": "Avenida Paulista",
+        "number": "1000",
+        "complement": "Apto 21",
+        "neighborhood": "Bela Vista",
+        "zipCode": "01311100",
+        "city": "São Paulo",
+        "state": "SP"
+      },
+      "response_sucesso_200": {
+        "id": 1,
+        "label": "Casa (atualizado)",
+        "complement": "Apto 21",
+        "street": "Avenida Paulista",
+        "number": "1000",
+        "neighborhood": "Bela Vista",
+        "zipCode": "01311100",
+        "city": "São Paulo",
+        "state": "SP"
+      }
+    },
+
+    "DELETE_deletar_endereco": {
+      "metodo": "DELETE",
+      "url": "{base_url}/1/enderecos/1",
+      "response_sucesso_204": {}
+    },
+
+    "BUSCAR_CEP": {
+      "url_exemplo": "Quando usar: preenchedor automático na aba Endereços",
+      "acao": "Usuário digita CEP com 8 dígitos",
+      "api_externa": "https://viacep.com.br/ws/{cep}/json/",
+      "exemplo_request": "https://viacep.com.br/ws/01310100/json/",
+      "exemplo_response": {
+        "cep": "01310-100",
+        "logradouro": "Avenida Paulista",
+        "complemento": "",
+        "bairro": "Bela Vista",
+        "localidade": "São Paulo",
+        "uf": "SP"
+      }
+    }
+  },
+
+  "___TESTES_CARTÃO": {
+    "POST_novo_cartao_VISA": {
+      "metodo": "POST",
+      "url": "{base_url}/1/cartoes",
+      "headers": { "Content-Type": "application/json" },
+      "body": {
+        "brand": "Visa",
+        "lastFourDigits": "1234",
+        "holderName": "JOÃO SILVA",
+        "expiryDate": "12/25",
+        "cvv": "123",
+        "preferred": false
+      },
+      "validacoes": "Visa: 16 dígitos, CVV 3 dígitos",
+      "response_sucesso_201": {
+        "id": 10,
+        "brand": "Visa",
+        "lastFourDigits": "1234",
+        "holderName": "JOÃO SILVA",
+        "expiryDate": "12/25",
+        "preferred": false
+      }
+    },
+
+    "POST_novo_cartao_AMEX": {
+      "metodo": "POST",
+      "url": "{base_url}/1/cartoes",
+      "body": {
+        "brand": "Amex",
+        "lastFourDigits": "0005",
+        "holderName": "MARIA SANTOS",
+        "expiryDate": "06/26",
+        "cvv": "1234",
+        "preferred": true
+      },
+      "validacoes": "Amex: 15 dígitos, CVV 4 dígitos, preferred: true desativa preferred de outros",
+      "response_sucesso_201": {
+        "id": 11,
+        "brand": "Amex",
+        "lastFourDigits": "0005",
+        "holderName": "MARIA SANTOS",
+        "expiryDate": "06/26",
+        "preferred": true,
+        "observation": "Todos os outros cartões deste cliente terão preferred=false"
+      }
+    },
+
+    "POST_novo_cartao_ERRO_BANDEIRA_INVALIDA": {
+      "metodo": "POST",
+      "url": "{base_url}/1/cartoes",
+      "body": {
+        "brand": "Unknown",
+        "lastFourDigits": "9999",
+        "holderName": "TEST",
+        "expiryDate": "01/25",
+        "cvv": "999"
+      },
+      "response_erro_400": {
+        "erro": "Bandeira do cartão obrigatória"
+      }
+    },
+
+    "POST_novo_cartao_ERRO_CVV_INCOMPATIVEL": {
+      "metodo": "POST",
+      "url": "{base_url}/1/cartoes",
+      "body": {
+        "brand": "Amex",
+        "lastFourDigits": "0001",
+        "holderName": "TESTE",
+        "expiryDate": "12/25",
+        "cvv": "123"
+      },
+      "validacao_esperada": "Amex requer 4 dígitos no CVV",
+      "response_erro_400": {
+        "erro": "CVV incompatível com a bandeira do cartão"
+      }
+    },
+
+    "POST_novo_cartao_ERRO_LIMITE_5": {
+      "metodo": "POST",
+      "url": "{base_url}/1/cartoes",
+      "body": {
+        "brand": "Visa",
+        "lastFourDigits": "5555",
+        "holderName": "OVERFLOW",
+        "expiryDate": "03/26",
+        "cvv": "777"
+      },
+      "condicao": "Quando cliente já tem 5 cartões",
+      "response_erro_400": {
+        "erro": "Limite de 5 cartões atingido"
+      }
+    },
+
+    "POST_primeiro_cartao_PREFERRED_AUTOMATICO": {
+      "metodo": "POST",
+      "url": "{base_url}/2/cartoes",
+      "body": {
+        "brand": "Mastercard",
+        "lastFourDigits": "8888",
+        "holderName": "NOVO CLIENTE",
+        "expiryDate": "09/27",
+        "cvv": "456",
+        "preferred": false
+      },
+      "comportamento": "Mesmo com preferred=false, como é o 1º cartão, será salvo com preferred=true",
+      "response_sucesso_201": {
+        "id": 20,
+        "brand": "Mastercard",
+        "lastFourDigits": "8888",
+        "holderName": "NOVO CLIENTE",
+        "expiryDate": "09/27",
+        "preferred": true,
+        "observation": "Automaticamente marcado como principal"
+      }
+    },
+
+    "GET_listar_cartoes": {
+      "metodo": "GET",
+      "url": "{base_url}/1/cartoes",
+      "response_sucesso_200": [
+        {
+          "id": 10,
+          "brand": "Visa",
+          "lastFourDigits": "1234",
+          "holderName": "JOÃO SILVA",
+          "expiryDate": "12/25",
+          "preferred": false
+        },
+        {
+          "id": 11,
+          "brand": "Amex",
+          "lastFourDigits": "0005",
+          "holderName": "MARIA SANTOS",
+          "expiryDate": "06/26",
+          "preferred": true
+        }
+      ]
+    },
+
+    "DELETE_deletar_cartao": {
+      "metodo": "DELETE",
+      "url": "{base_url}/1/cartoes/10",
+      "response_sucesso_204": {}
+    }
+  },
+
+  "___BANDEIRAS_VALIDAS": {
+    "Visa": {
+      "prefix": "Começa com 4",
+      "length": 16,
+      "cvv": 3
+    },
+    "Mastercard": {
+      "prefix": "Começa com 5 (51-55) ou 2221-2720",
+      "length": 16,
+      "cvv": 3
+    },
+    "Amex": {
+      "prefix": "Começa com 34 ou 37",
+      "length": 15,
+      "cvv": 4
+    },
+    "Discover": {
+      "prefix": "Começa com 6011 ou 65",
+      "length": 16,
+      "cvv": 3
+    },
+    "JCB": {
+      "prefix": "Começa com 2131, 1800 ou 35",
+      "length": 16,
+      "cvv": 3
+    },
+    "Diners": {
+      "prefix": "Começa com 300-305, 36 ou 38",
+      "length": 14,
+      "cvv": 3
+    }
+  },
+
+  "___VALIDACOES_BEAN_VALIDATION": {
+    "enderecos_validacoes": {
+      "street": "@NotBlank - Rua é obrigatória",
+      "number": "@NotBlank - Número é obrigatório",
+      "neighborhood": "@NotBlank - Bairro é obrigatório",
+      "city": "@NotBlank - Cidade é obrigatória",
+      "state": "@NotBlank - Estado é obrigatório",
+      "zipCode": "@NotBlank + @Pattern(\\d{8}) - CEP deve ter 8 dígitos",
+      "complement": "Opcional (nullable)",
+      "label": "Opcional (nullable)"
+    },
+    "cartoes_validacoes": {
+      "holderName": "@NotBlank - Nome do titular é obrigatório",
+      "lastFourDigits": "@NotBlank + @Pattern(\\d{4}) - Últimos 4 dígitos devem ter 4 números",
+      "brand": "@NotBlank - Bandeira é obrigatória",
+      "expiryDate": "@NotBlank + @Pattern(^(0[1-9]|1[0-2])/\\d{2,4}$) - Validade inválida (MM/AA ou MM/AAAA)",
+      "cvv": "@NotBlank + @Pattern(\\d{3,4}) - CVV deve ter 3 ou 4 dígitos",
+      "preferred": "Booleano (padrão: false)"
+    }
+  },
+
+  "___NOTES": {
+    "note1": "Content-Type: application/json deve ser enviado em todas as requisições POST, PUT, PATCH",
+    "note2": "GlobalExceptionHandler captura erros de validação e retorna JSON estruturado",
+    "note3": "APIs retornam mensagens de erro em campo 'erro' no JSON",
+    "note4": "Todos os campos string são trimados e validados pelo backend",
+    "note5": "Frontend deve enviar brand como 'Visa', 'Mastercard', 'Amex', etc (case-insensitive no backend)"
+  }
+}

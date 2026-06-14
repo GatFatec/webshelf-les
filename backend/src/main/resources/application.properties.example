@@ -1,0 +1,35 @@
+# ============================================================
+# application.properties.example
+# Copie este arquivo para application.properties e preencha
+# as variáveis marcadas com <PREENCHER>
+# ============================================================
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/webshelf_db
+spring.datasource.username=postgres
+spring.datasource.password=<PREENCHER>
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.jpa.database-platform=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+spring.sql.init.mode=always
+spring.jpa.defer-datasource-initialization=true
+server.port=8080
+
+# Regras de negócio
+webshelf.cart.max-items=20
+webshelf.return.timehours=72
+webshelf.stock.min-level=5
+webshelf.order.min-value=50.00
+
+# AI Chat — obtenha uma chave gratuita em https://console.groq.com
+groq.api.key=<PREENCHER>
+
+# Logging
+logging.level.root=WARN
+logging.level.com.webshelf=INFO
+logging.level.org.springframework.security=DEBUG
+
+# Error handling
+server.error.include-message=always
+server.error.include-binding-errors=always
