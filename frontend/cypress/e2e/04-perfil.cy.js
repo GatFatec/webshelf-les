@@ -61,6 +61,9 @@ describe('04 — Perfil, Favoritos e Histórico', () => {
       cy.visit('/profile')
       cy.contains('button.pmenu-item', 'Sair da conta', { timeout: 10000 }).click()
       cy.get('button.tbtn', { timeout: 8000 }).contains('Login').should('be.visible')
+      // Limpa o cache do cy.session para que specs seguintes façam login real
+      // (o logout destrói a sessão no Spring; cookies antigos seriam inválidos)
+      Cypress.session.clearAllSavedSessions()
     })
   })
 

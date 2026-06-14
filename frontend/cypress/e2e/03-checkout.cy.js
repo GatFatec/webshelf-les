@@ -107,9 +107,9 @@ describe('03 — Checkout e Pagamento', () => {
       cy.get('button.btn-checkout').click()
       cy.url().should('include', '/checkout')
 
-      cy.applyCoupon('HERO10')
+      cy.applyCoupon('SHELFY20')
       // Toast de sucesso ou cupom aparece na seção de resumo
-      cy.contains('HERO10', { timeout: 5000 }).should('be.visible')
+      cy.contains('SHELFY20', { timeout: 5000 }).should('be.visible')
     })
   })
 

@@ -39,6 +39,9 @@ describe('05 — Fluxo Completo de Pedido (login → confirmação)', () => {
     // Badge de carrinho deve aparecer
     cy.get('span.cart-count', { timeout: 8000 }).should('be.visible')
 
+    // Segunda unidade para garantir total >= R$50 (valor mínimo de pedido)
+    cy.addBookToCart(book.id)
+
     // ── PASSO 03: Ir para carrinho e iniciar checkout ──────────────────────
     cy.navigateSPA('/cart')
     cy.url().should('include', '/cart')
@@ -111,6 +114,7 @@ describe('05 — Fluxo com Troca e Cupom de Troca', () => {
     cy.visit(`/product/${book.id}`)
     cy.get('button.btn-cart', { timeout: 12000 }).should('be.visible').click()
     cy.get('span.cart-count', { timeout: 8000 }).should('be.visible')
+    cy.addBookToCart(book.id)
 
     cy.navigateSPA('/cart')
     cy.get('button.btn-checkout').click()
@@ -195,6 +199,10 @@ describe('05 — Fluxo com Troca e Cupom de Troca', () => {
     cy.visit(`/product/${book.id}`)
     cy.get('button.btn-cart', { timeout: 12000 }).should('be.visible').click()
     cy.get('span.cart-count', { timeout: 8000 }).should('be.visible')
+
+    // 3 unidades para que o total após o cupom de troca ainda seja >= R$50
+    cy.addBookToCart(book.id)
+    cy.addBookToCart(book.id)
 
     cy.navigateSPA('/cart')
     cy.get('button.btn-checkout').click()
